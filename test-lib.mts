@@ -1,0 +1,11 @@
+import { tokenize, splitOrp, pauseFactor, chunkDelayMs, formatDuration, readingStats } from "./lib/read.ts";
+const assert = (c: boolean, m: string) => { if (!c) { console.error("FAIL", m); process.exit(1); } };
+assert(tokenize("  hello   world\nagain ").join(",") === "hello,world,again", "tokenize");
+assert(splitOrp("reading").focus === "a", "orp reading -> a, got " + splitOrp("reading").focus);
+assert(splitOrp("a").focus === "a", "orp a");
+assert(pauseFactor("end.") > pauseFactor("word"), "punctuation pause");
+assert(Math.abs(chunkDelayMs("word", 600, 1) - 100) < 0.001, "600wpm = 100ms/word");
+assert(formatDuration(90) === "1m 30s", "formatDuration");
+const s = readingStats(1000, 400);
+assert(Math.abs(s.secondsAtWpm - 150) < 0.001 && Math.abs(s.savedSeconds - 150) < 0.001, "stats");
+console.log("All ReadForge lib tests passed");
